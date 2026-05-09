@@ -1,0 +1,39 @@
+# MedEvidence Configuration
+# Switch provider here — no code changes needed
+
+model:
+  provider: "ollama"          # options: ollama / openai / anthropic
+
+  ollama:
+    model: "llama3.1"
+    base_url: "http://localhost:11434"
+    temperature: 0.0
+    num_predict: 2000
+
+  openai:
+    model: "gpt-4o"
+    temperature: 0.0
+    max_tokens: 2000
+
+  anthropic:
+    model: "claude-sonnet-4-5"
+    temperature: 0.0
+    max_tokens: 2000
+
+pubmed:
+  max_results_per_query: 10    # papers per sub-query
+  max_queries: 5               # max sub-questions generated
+  email: "shuqiao@s-3.co.uk"   
+
+pipeline:
+  evidence_depth:
+    quick:    { queries: 2, papers_per_query: 5  }
+    standard: { queries: 3, papers_per_query: 10 }
+    deep:     { queries: 5, papers_per_query: 15 }
+  default_depth: "standard"
+  cache_searches: true         # cache PubMed results locally
+
+paths:
+  searches:  "data/searches"
+  extracted: "data/extracted"
+  briefs:    "data/briefs"
